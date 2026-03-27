@@ -1,0 +1,19 @@
+# ============================================================
+# Netlify 設定ファイル
+# ============================================================
+
+[build]
+  publish = "."
+
+# Netlify Identity（CMSのログイン認証）を有効化
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+
+# /admin へのアクセスを許可
+[[redirects]]
+  from = "/admin"
+  to   = "/admin/index.html"
+  status = 200
